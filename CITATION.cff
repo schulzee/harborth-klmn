@@ -6,6 +6,7 @@ authors:
   - family-names: Schulze
     given-names: Thomas
 version: "1.0.0"
+date-released: "2026-12-29"
 license: CC-BY-4.0
 repository-code: "https://github.com/schulzee/harborth-klmn"
 keywords:
@@ -15,3 +16,5 @@ keywords:
   - Harborth conjecture
   - complete tripartite graphs
   - polynomial method in characteristic 2
+  - Lean 4
+  - formal proof

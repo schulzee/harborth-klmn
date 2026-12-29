@@ -1,7 +1,7 @@
 Separate Code and Manuscript Licensing
 ======================================
 
-1. Code and Repository Metadata (`checks/`, `CITATION.cff`, `.zenodo.json`, `SHA256SUMS`, `README.md`):
+1. Code and Repository Metadata (`checks/`, `lean/`, `CITATION.cff`, `.zenodo.json`, `SHA256SUMS`, `README.md`):
    Licensed under the MIT License below.
 
 2. Manuscript Files (`paper/paper_klmn.tex`, `paper/paper_klmn.pdf`):

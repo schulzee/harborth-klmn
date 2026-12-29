@@ -105,7 +105,7 @@ A \emph{good} drawing is one in which edges with a common end do not cross and o
 number, that is, the least number of pairs of disjoint edges that cross an odd number of times (Corollary~\ref{cor:iocr}).
 
 The proof depends on the parities of the sizes. Of three integers two have the same parity. We call these parts $A$ and $B$ and the third one $C$. The complete bipartite graph between $A$ and $B$ is the \emph{grid}. It is \emph{even} or
-\emph{odd}, as $|A|$ and $|B|$ are. The proof reduces the theorem to inequalities for the grid with only \emph{one} vertex of $C$. They have no error term, and equality occurs for every size of the grid (Section~\ref{sec:grid1}). We state them as
+\emph{odd}, as $|A|$ and $|B|$ are. The proof reduces the theorem to inequalities for the grid with only \emph{one} vertex of $C$. They have no error term. We state them as
 Theorems~\ref{thm:first} and~\ref{thm:second}.
 Table~\ref{tab:classes} shows which results prove which class.
 
@@ -164,7 +164,7 @@ Exact values were known when one part is small. Asano \cite{Asa86} treated $K_{1
 \cite[Theorems 1.1 and 1.2]{GHLPRY17} constructed straight-line drawings with at most $H(l,m,n)$ crossings for all sizes, and proved that $\crnum(K_{n,n,n})\ge0.666\,H(n,n,n)$ for large $n$. Three preprints of the author \cite{small2,small34,small57} give proofs for parts of size
 two, three and four, and five to seven. We are not aware of an earlier proof for all sizes.
 
-Zarankiewicz's formula $\crnum(K_{m,n})=z(m)z(n)$ for complete bipartite graphs \cite{Zar55} was open for a long time and was proved in 2026 \cite[Theorem 1.1]{OAI26}. Schaefer and \v Stefankovi\v c \cite[Theorem 2]{SS26} proved that also the
+Zarankiewicz's formula $\crnum(K_{m,n})=z(m)z(n)$ for complete bipartite graphs \cite{Zar55} was known when one side has at most six points \cite{Kle70} and in some further cases \cite{Woo93}. It was open in general for a long time and was proved in 2026 \cite[Theorem 1.1]{OAI26}. Schaefer and \v Stefankovi\v c \cite[Theorem 2]{SS26} proved that also the
 independent odd crossing number of $K_{m,n}$ is $z(m)z(n)$. They ask if such methods can prove Harborth's conjecture, first for three parts \cite[Section 10]{SS26}. We do not use these results. Our text contains another proof of both bipartite
 formulas as a by-product (Corollaries~\ref{cor:bip} and~\ref{cor:iocr}). It is separate from the proof of Theorem~\ref{thm:main}.
 
@@ -1444,9 +1444,9 @@ drawing has at least $H$ crossings, by Lemma~\ref{lem:good} $\crnum(K_{l,m,n})\g
 Proposition~\ref{prop:upper} equality holds.
 \end{proof}
 
-\emph{Equality.} Both inequalities are sharp for every size of the grid. Take the drawing of Proposition~\ref{prop:upper} with parts of the sizes $|A|$, $|B|$
+\emph{Equality.} For every size of the grid there is a table in which both sides are equal, namely zero. Take the drawing of Proposition~\ref{prop:upper} with parts of the sizes $|A|$, $|B|$
 and $n=1$. It has $w=H$ crossings, and Proposition~\ref{prop:redfirst} and Theorem~\ref{thm:first} give
-$0\ge X-(\sigma_*+\sum_{\ell\ge1}\sigma_\ell)\ge0$. For Theorem~\ref{thm:second} take $n=2$ and the last display of the proof.
+$0\ge X-(\sigma_*+\sum_{\ell\ge1}\sigma_\ell)\ge0$; here $X=0$. For Theorem~\ref{thm:second} take $n=2$ and the last display of the proof.
 
 It remains to prove Theorems~\ref{thm:first} and~\ref{thm:second}.
 
@@ -1802,7 +1802,7 @@ of Laurent series in $\tau$ whose coefficients are polynomials over $\K$ in $x,y
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\emph{The case $\bh=1$.} Then $\ep=0$, $b=1$ and $k=a+1$, so $f$ contains only the $f_h$ with $h\le a$. Put $\mathsf N=\mathsf S(s)$. It has $x\le\ah-1-\ell$, $y\le b_f-1$, $s\le a$ and does not contain $t$. If a
+\emph{The case $\bh=1$.} (For the spaces of the first kind and $\ell\ge1$ this case has only $f=0$. We include it so that the lemma holds for each $b_f$ in the definition.) Then $\ep=0$, $b=1$ and $k=a+1$, so $f$ contains only the $f_h$ with $h\le a$. Put $\mathsf N=\mathsf S(s)$. It has $x\le\ah-1-\ell$, $y\le b_f-1$, $s\le a$ and does not contain $t$. If a
 polynomial with $s\le a$ is divisible by $x+s$, then the quotient has $s\le a-1$. So $\mathsf U=\mathsf U_{<a}$. Since $\mathsf V_{<0}=0$, \eqref{eq:Z} is $\mathsf Z=\mathsf U$, and $\mathsf N\equiv\xi\mathsf Z$ by Lemma~\ref{lem:UV}, 1. The
 bound in 1 holds, 2 is $f(x_p,y,\tau x_p)=0$, and 3 is $\mathsf S(s)=f(x,y,\tau s)$.
 
@@ -2911,7 +2911,7 @@ Let $D\in W$ with $\val(D)=0$. By \eqref{eq:DW1}
 D=I_0+t^{b-1}P(x,y,s)+x^{a-1}Q(s,t,y)+Z_A^\circ+(Z_B^\circ)^*,
 \end{equation}
 $I_0\in\cen$, $P\in\Lz_A^0$, $Q\in\Lz_B$. Here $Z_A$ is a sum of $A$-lifts of different levels and $Z_B$ a sum of $B$-lifts, and $Z_A^\circ=Z_A+Z_A^\bullet$, $Z_B^\circ=Z_B+Z_B^\bullet$ with the sums of the
-corrections. Let $\eh_i^A,\Rh_i^A$ and $\eh_i^B,\Rh_i^B$ be the sums of the raw heads and tails of the lifts in $Z_A$ and in $Z_B$. So $Z_A=\Rh_0^A$ and $Z_B=\Rh_0^B$, for all $i\ge0$. By
+corrections. Let $\eh_i^A,\Rh_i^A$ and $\eh_i^B,\Rh_i^B$ be the sums of the raw heads and tails of the lifts in $Z_A$ and in $Z_B$. So $Z_A=\Rh_0^A$ and $Z_B=\Rh_0^B$. By
 \eqref{eq:kinds}, \eqref{eq:corr} with $\ep=0$, and since $v$ does not contain $x,y$, we have the following bounds.
 \begin{equation}\label{eq:evparts}
 \begin{array}{@{}l@{\ }llll@{}}
@@ -3166,7 +3166,7 @@ Let $h_{\max}=2b$ for a system of lift type and $h_{\max}=2b-1$ for a central sy
 Let $x,s\le a-2$ and $y\le h_{\max}$ in $E$. Then $\Psi_j(E)=\Psi_{j+1}(\xi E)$ for $j\ge0$.
 \end{lemma}
 \begin{proof}
-We treat $R^A\sj j$ and $R^B\sj j$ separately, for a system of lift type.
+We treat $R^A\sj j$ and $R^B\sj j$ separately, for a system of lift type. By Lemma~\ref{lem:oddsplit} we may choose the split $\widetilde E$ for each monomial of $E$ without a change of the powers of $x,s$.
 
 \emph{$B$.} By \eqref{eq:recursion}
 $\M(\xi R^B\sj j\widetilde E)=\M(\xi e^B\sj j\widetilde E)+\M(\xi R^B\sj{j+1}\,\xi\widetilde E)+\M\big(\xi\eta\frac{R^B\sj{j+1}}ys\widetilde E\big)$. The first term has free target: $s\le1+a+(a-2)$,
@@ -3833,7 +3833,7 @@ value one if and only if they cross an odd number of times. Two disjoint edges b
 crossings of the given drawing. By Proposition~\ref{prop:model} their number is at least $a^2b^2=z(m)z(n)$.
 
 With Lemma~\ref{lem:good} we get $\crnum(K_{m,n})\ge z(m)z(n)$. Zarankiewicz's drawing gives equality: put $\ceil{m/2}$ points on the positive and $\floor{m/2}$ points on the negative $x$ axis, $\ceil{n/2}$ points on the
-positive and $\floor{n/2}$ points on the negative $y$ axis, and join them by segments. Two points on one half of the $x$ axis and two points on one half of the $y$ axis give exactly one crossing, and there are no other
+positive and $\floor{n/2}$ points on the negative $y$ axis, and join them by segments. Choose the points one after the other, so that no three segments meet in one interior point; each time only finitely many positions are excluded. Two points on one half of the $x$ axis and two points on one half of the $y$ axis give exactly one crossing, and there are no other
 crossings.
 \end{proof}
 
@@ -3951,7 +3951,7 @@ part is \eqref{eq:LA} for $P=1$ and $h=0$. The sum of the two terms can also be 
 and the sum over $q<q'$ is $\sum_{q\ne q'}\beta_q\beta_{q'}y_q^2=\big(\sum_q\beta_qy_q^2\big)\big(\sum_q\beta_q\big)+\big(\sum_q\beta_qy_q\big)^2=0$ by Lemma~\ref{lem:moments}. The two rows are independent, because $y_1\ne y_2$. This is the injectivity. So
 $\dim W=2\le N_{AB}=3$.
 
-\emph{What would happen with two crossings less.} Suppose that a table on this grid has only one crossing of two grid edges, so $N_{AB}=1$. By Theorem~\ref{thm:count} and Proposition~\ref{prop:injodd} $\dim W\le1$, and $W$ contains the constants. So neither $x$ nor $t$ is in $W$. The first
+\emph{What would happen with two crossings less.} Suppose that a table with \BOne{} on this grid with the vertex $0$ has only one crossing of two grid edges, so $N_{AB}=1$. By Theorem~\ref{thm:count} and Proposition~\ref{prop:injodd} $\dim W\le1$, and $W$ contains the constants. So neither $x$ nor $t$ is in $W$. The first
 fact says $\Lz_B=0$. Then $\mathfrak c=0$ and $\Lz_A=\Lz_A^0$, and the second fact says $\Lz_A=0$. So the crossing equations \eqref{eq:LA} for $P=1$ fail.
 
 \clearpage
@@ -4114,12 +4114,15 @@ of the definition, the program confirms Lemma~\ref{lem:evshift}, 2 and 3, the pa
 passage from \eqref{eq:odds3} to \eqref{eq:odds9}, and the list and all bounds of Lemma~\ref{lem:oddsquare}. In the two weighted squares the values that vanish because of the crossing zeros are kept as additional terms. The
 half-sizes are at most four, and the squares are not zero in many cases.
 \end{enumerate}
-These are consistency tests of formulas and of definitions on small cases. They do not test the steps of Sections~\ref{sec:even} and~\ref{sec:odd} that use a polynomial that is zero at all crossings, because by the theorem there is no
-such polynomial except zero.
+These are consistency tests of formulas and of definitions on small cases. They do not test the steps of Sections~\ref{sec:even} and~\ref{sec:odd} that use a polynomial that is zero at all crossings, because by Propositions~\ref{prop:injeven} and~\ref{prop:injodd}
+the spaces that we use contain no such polynomial except zero.
 
 {\small
+\section*{Formal verification}
+The formula $\crnum(K_{l,m,n})=H(l,m,n)$ for all $l,m,n\ge1$, the lower bound for arbitrary drawings and the value of the rectilinear crossing number have been verified in Lean~4 with Mathlib. The formal proof uses only the standard axioms of Lean. It is in the folder \texttt{lean} of \href{https://github.com/schulzee/harborth-klmn}{github.com/schulzee/harborth-klmn}. It uses the method of this paper, but it does not follow the text line by line, and for some cases it has other proofs. Corollaries~\ref{cor:bip} and~\ref{cor:iocr} are not part of it.
+
 \section*{Use of AI systems}
-The proofs in this paper were developed, written and checked with substantial use of AI systems: models of OpenAI (GPT Astra), Anthropic (Claude) and Google (Gemini Neon and Gemini Carbon). Independent AI reviews of the full text were made. No human expert has refereed the paper yet. The author takes responsibility for its content.
+The proofs in this paper and the formal proof were developed, written and checked with substantial use of AI systems: models of OpenAI (GPT Astra), Anthropic (Claude) and Google (Gemini Neon and Gemini Carbon). Independent AI reviews of the full text were made. No human expert has refereed the paper yet. The author takes responsibility for its content.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -4140,6 +4143,9 @@ P.~T.~Ho, \emph{The crossing number of $K_{2,4,n}$}, Ars Combin. \textbf{109} (2
 \bibitem{HZ08}
 Y.~Huang and T.~Zhao, \emph{The crossing number of $K_{1,4,n}$}, Discrete Math. \textbf{308} (2008), 1634--1638.
 
+\bibitem{Kle70}
+D.~J.~Kleitman, \emph{The crossing number of $K_{5,n}$}, J.~Combin.~Theory \textbf{9} (1970), 315--323. \href{https://doi.org/10.1016/S0021-9800(70)80087-4}{doi:10.1016/S0021-9800(70)80087-4}.
+
 \bibitem{OAI26}
 OpenAI, \emph{The crossing number of complete bipartite graphs}, OpenAI Math Release, preprint, September 23, 2026.
 \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-crossing-number-of-complete-bipartite-graphs-September-23-2026/paper.pdf}{github.com/openai/math (version adc7f12)}.
@@ -4157,6 +4163,9 @@ T.~Schulze, \emph{Harborth's conjecture for $K_{3,m,n}$, $K_{4,m,n}$, all-odd $K
 \bibitem{small57}
 T.~Schulze, \emph{Exact crossing numbers of complete tripartite graphs with a part of size five, six or seven, and further families with larger parts}, preprint, 2026.
 \href{https://doi.org/10.5281/zenodo.25621296}{doi:10.5281/zenodo.25621296}.
+
+\bibitem{Woo93}
+D.~R.~Woodall, \emph{Cyclic-order graphs and Zarankiewicz's crossing-number conjecture}, J.~Graph Theory \textbf{17} (1993), 657--671. \href{https://doi.org/10.1002/jgt.3190170602}{doi:10.1002/jgt.3190170602}.
 
 \bibitem{Zar55}
 K.~Zarankiewicz, \emph{On a problem of P.~Tur\'an concerning graphs}, Fund. Math. \textbf{41} (1955), 137--145.

@@ -1,6 +1,6 @@
 {
   "title": "The crossing number of complete tripartite graphs",
-  "description": "Preprint (78 pages) with a proof of Harborth's formula cr(K_{l,m,n}) = H(l,m,n) for all l, m, n >= 1, and of the same value for the rectilinear and the independent odd crossing number. The proof is algebraic and complete in the text; it uses no computer calculation and no known crossing number. AI-assisted mathematical preprint; not yet refereed by a human mathematician.",
+  "description": "Preprint (78 pages) with a proof of Harborth's formula cr(K_{l,m,n}) = H(l,m,n) for all l, m, n >= 1, and of the same value for the rectilinear and the independent odd crossing number. The proof is algebraic and complete in the text; it uses no computer calculation and no known crossing number. The formula is also formally verified in Lean 4 for all sizes; the Lean project is included. AI-assisted mathematical preprint; not yet refereed by a human mathematician.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -14,7 +14,9 @@
     "independent odd crossing number",
     "Harborth conjecture",
     "complete tripartite graphs",
-    "polynomial method in characteristic 2"
+    "polynomial method in characteristic 2",
+    "Lean 4",
+    "formal proof"
   ],
   "related_identifiers": [
     {"identifier": "10.5281/zenodo.24972788", "relation": "continues", "scheme": "doi"},

@@ -4,7 +4,8 @@
 [Read the paper (PDF, 78 pp.)](paper/paper_klmn.pdf) · [LaTeX source](paper/paper_klmn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
 
 > [!IMPORTANT]
-> **Review status.** This is an AI-assisted mathematical preprint. **No human mathematician has refereed it yet.** Automated blind referees from two AI model families read an earlier version of the complete paper. Both confirmed the main theorem; one accepted that version, and the other asked for two local repairs, which are done here. The automated review of the present version, with the new Corollary 13.4 on odd crossings, is not complete yet. Independent human review is very welcome.
+> **Status.** The formula is **formally verified in Lean 4** for all sizes, see [`lean/`](lean/README.md). A complete build from scratch passed on 29 December 2026. The formal proof uses only the three standard axioms of Lean.
+> The paper is an AI-assisted preprint. Two blind automated referees from different AI model families read the complete paper and accepted it; after that only comments, references and the closing statements changed. **No human mathematician has refereed the paper or the Lean definitions yet.** Independent human review is very welcome.
 
 ## Main result
 
@@ -30,15 +31,28 @@ The paper also shows:
 
 The proof is complete in the paper. It uses no computer calculation and no known crossing number. Section 1.2 explains the idea, and Section 14 works out a 3 × 3 example.
 
+## The Lean proof
+
+[`lean/Proofs/Full47Minimum.lean`](lean/Proofs/Full47Minimum.lean) states and proves
+
+```lean
+theorem crossing_number (l m n : ℕ) (hl : 0 < l) (hm : 0 < m) (hn : 0 < n) :
+    cr l m n = z l * z m + z l * z n + z m * z n +
+      z l * (m*n / 2) + z m * (l*n / 2) + z n * (l*m / 2)
+```
+
+and the same value for arbitrary drawings (`ordinary_minimum`). The rectilinear version is in [`Full47Theorems.lean`](lean/Proofs/Full47Theorems.lean). The [Lean README](lean/README.md) names the definitions that a reader should check by hand and explains the build. The formal proof uses the method of the paper, but it is not a translation line by line. The result on odd crossings (Corollary 13.4) and the bipartite formula (Corollary 13.2) are proved in the paper only.
+
 ## Files
 
 - `paper/paper_klmn.pdf`, `paper/paper_klmn.tex`: the paper and its source. Build: `tectonic paper/paper_klmn.tex`.
 - `checks/checks.py`: optional finite checks of formulas on small cases (Python 3.12, standard library, some seconds). No proof uses them. Run: `python3 checks/checks.py`.
+- `lean/`: the formal proof, a Lean 4 project with 1827 modules.
 - `SHA256SUMS`: checksums. Check with `shasum -a 256 -c SHA256SUMS`.
 
 ## Use of AI systems
 
-The proofs were developed, written and checked with substantial use of AI systems: models of OpenAI (GPT Astra), Anthropic (Claude) and Google (Gemini Neon and Gemini Carbon). The author takes responsibility for the content.
+The proofs and the formal proof were developed, written and checked with substantial use of AI systems: models of OpenAI (GPT Astra), Anthropic (Claude) and Google (Gemini Neon and Gemini Carbon). The author takes responsibility for the content.
 
 ## Earlier preprints
 
@@ -50,4 +64,4 @@ The present paper does not use them.
 
 ## License
 
-CC BY 4.0 for the files in `paper/`, MIT for the code and the repository metadata. See [LICENSE](LICENSE).
+CC BY 4.0 for the files in `paper/`, MIT for the code, the Lean proof and the repository metadata. See [LICENSE](LICENSE).
