@@ -1,0 +1,26 @@
+{
+  "title": "The crossing number of complete tripartite graphs",
+  "description": "Preprint (78 pages) with a proof of Harborth's formula cr(K_{l,m,n}) = H(l,m,n) for all l, m, n >= 1, and of the same value for the rectilinear and the independent odd crossing number. The proof is algebraic and complete in the text; it uses no computer calculation and no known crossing number. AI-assisted mathematical preprint; not yet refereed by a human mathematician.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Schulze, Thomas"
+    }
+  ],
+  "keywords": [
+    "crossing number",
+    "rectilinear crossing number",
+    "independent odd crossing number",
+    "Harborth conjecture",
+    "complete tripartite graphs",
+    "polynomial method in characteristic 2"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.24972788", "relation": "continues", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25142836", "relation": "continues", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25621296", "relation": "continues", "scheme": "doi"}
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

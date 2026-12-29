@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "The crossing number of complete tripartite graphs"
+message: "If you use this preprint, please cite this repository."
+type: software
+authors:
+  - family-names: Schulze
+    given-names: Thomas
+version: "1.0.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/schulzee/harborth-klmn"
+keywords:
+  - crossing number
+  - rectilinear crossing number
+  - independent odd crossing number
+  - Harborth conjecture
+  - complete tripartite graphs
+  - polynomial method in characteristic 2
