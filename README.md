@@ -1,6 +1,6 @@
 # The crossing number of complete tripartite graphs
 
-**Author:** Thomas Schulze · **Version:** `1.0.0` (preprint, December 2026)  
+**Author:** Thomas Schulze · **Version:** `1.0.0` (`2026-12-29`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25761030.svg)](https://doi.org/10.5281/zenodo.25761030)  
 [Read the paper (PDF, 78 pp.)](paper/paper_klmn.pdf) · [LaTeX source](paper/paper_klmn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
 
 > [!IMPORTANT]
