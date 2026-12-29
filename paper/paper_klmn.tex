@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,stmaryrd,longtable}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,positioning}
-\usepackage[hidelinks,pdftitle={The crossing number of complete tripartite graphs},pdfauthor={},pdfcreator={LaTeX}]{hyperref}
+\usepackage[hidelinks,pdftitle={The crossing number of complete tripartite graphs},pdfauthor={Thomas Schulze},pdfcreator={LaTeX}]{hyperref}
 \emergencystretch=2.5em
 \allowdisplaybreaks[1]
 \numberwithin{equation}{section}
@@ -3893,7 +3893,7 @@ the pairs of disjoint edges of $K_{m,n}$ that cross an odd number of times in th
 number of their crossings; or the number of crossings or one of these three numbers, with disjoint edges only. For each drawing the result is at most the number of crossings and at least the number of Definition~\ref{def:iocr}, because an algebraic number of crossings has the same parity as the number of crossings. So for complete tripartite and
 complete bipartite graphs the least values of all these numbers are equal.
 
-\emph{Edges that cross themselves.} The lower bounds in Corollary~\ref{cor:iocr} also hold if an edge may cross itself finitely often. In the proof of Lemma~\ref{lem:table} each self-crossing of an edge $e$ gives two common points of $e$ and its second copy, so $\ro(e,e)$ does not change. The other
+\emph{Edges that cross themselves.} The lower bounds in Corollary~\ref{cor:iocr} also hold if an edge may cross itself transversely finitely often, with no third strand passing through a self-crossing. The reduction to polygonal arcs still works after subdividing any loops created by self-crossings. In the proof of Lemma~\ref{lem:table} each self-crossing of an edge $e$ gives two common points of $e$ and its second copy, so $\ro(e,e)$ does not change. The other
 bits do not contain self-crossings, and cycles are still closed curves, possibly with self-crossings.
 
 For complete bipartite graphs part 2 is a theorem of Schaefer and \v Stefankovi\v c \cite[Theorem 2]{SS26}. We make no claim of priority for it.
