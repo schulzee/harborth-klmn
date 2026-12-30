@@ -1,7 +1,7 @@
 # The crossing number of complete tripartite graphs
 
 **Author:** Thomas Schulze · **Version:** `1.0.0` (`2026-12-29`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25761030.svg)](https://doi.org/10.5281/zenodo.25761030)  
-[Read the paper (PDF, 78 pp.)](paper/paper_klmn.pdf) · [LaTeX source](paper/paper_klmn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
+[Read the paper (PDF, 78 pp.)](paper/paper_klmn.pdf) · Hexagon: [hexagon:2612.11402](https://hexagonmath.org/abs/2612.11402) · [LaTeX source](paper/paper_klmn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
 
 > [!IMPORTANT]
 > **Status.** The formula is **formally verified in Lean 4** for all sizes, see [`lean/`](lean/README.md). A complete build from scratch passed on 29 December 2026. The formal proof uses only the three standard axioms of Lean.
