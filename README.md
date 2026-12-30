@@ -1,11 +1,11 @@
 # The crossing number of complete tripartite graphs
 
-**Author:** Thomas Schulze · **Version:** `1.0.0` (`2026-12-29`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25761030.svg)](https://doi.org/10.5281/zenodo.25761030)  
-[Read the paper (PDF, 78 pp.)](paper/paper_klmn.pdf) · Hexagon: [hexagon:2612.11402](https://hexagonmath.org/abs/2612.11402) · [LaTeX source](paper/paper_klmn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
+**Author:** Thomas Schulze · **Version:** `1.1.0` (`2026-12-30`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25761030.svg)](https://doi.org/10.5281/zenodo.25761030)  
+[Read the paper (PDF, 83 pp.)](paper/paper_klmn.pdf) · Hexagon: [hexagon:2612.11402](https://hexagonmath.org/abs/2612.11402) · [LaTeX source](paper/paper_klmn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
 
 > [!IMPORTANT]
-> **Status.** The formula is **formally verified in Lean 4** for all sizes, see [`lean/`](lean/README.md). A complete build from scratch passed on 29 December 2026. The formal proof uses only the three standard axioms of Lean.
-> The paper is an AI-assisted preprint. Two blind automated referees from different AI model families read the complete paper and accepted it; after that only comments, references and the closing statements changed. **No human mathematician has refereed the paper or the Lean definitions yet.** Independent human review is very welcome.
+> **Status.** The main results are **formally verified in Lean 4** for all sizes, see [`lean/`](lean/README.md): the crossing number, the rectilinear and the independent odd crossing number, and the bipartite case. The formal proof uses only the three standard axioms of Lean.
+> The paper is an AI-assisted preprint. Two blind automated referees from different AI model families read the complete version 1.1.0 and accepted it; after that only small repairs of explanations, references and the closing statements were made, and no proof changed. **No human mathematician has refereed the paper or the Lean definitions yet.** Independent human review is very welcome.
 
 ## Main result
 
@@ -19,9 +19,12 @@ In 1971 Harborth constructed drawings of $K_{l,m,n}$ with $H(l,m,n)$ crossings a
 
 The paper also shows:
 
-- the rectilinear crossing number has the same value (Corollary 13.1);
-- the independent odd crossing number has the same value: in every drawing at least $H(l,m,n)$ pairs of disjoint edges cross an odd number of times (Corollary 13.4);
-- as a by-product, another proof of the formula of Zarankiewicz for $K_{m,n}$, which was already proved in 2026 (Corollary 13.2).
+- the rectilinear crossing number has the same value (Corollary 14.1);
+- the independent odd crossing number has the same value: in every drawing at least $H(l,m,n)$ pairs of disjoint edges cross an odd number of times (Corollary 14.3);
+- as a by-product, a proof of the formula of Zarankiewicz for $K_{m,n}$, which was already proved by OpenAI in 2026 (Corollary 4.14);
+- together with inequalities of Yang, Lu, Chen and Yang (arXiv:2201.09465), Harborth's formula for $K_{1,1,m,n}$ (Corollary 14.4).
+
+**Methods of others.** Several tools of the proof are versions of arguments of OpenAI (the crossing numbers of complete and of complete bipartite graphs, 2026) and of Schaefer and Štefankovič (arXiv:2611.21516). Section 1.3 of the paper says exactly what is taken from them and what is new. Version 1.0.0 did not say this clearly.
 
 ## The proof in brief
 
@@ -29,26 +32,33 @@ The paper also shows:
 2. A rank argument over a field of characteristic two reduces the bound for three parts to an exact inequality for a complete bipartite graph with one more vertex.
 3. The crossings of this graph carry an isotropic space of polynomials. A polynomial of this space that vanishes at all crossings is zero. This gives the inequality.
 
-The proof is complete in the paper. It uses no computer calculation and no known crossing number. Section 1.2 explains the idea, and Section 14 works out a 3 × 3 example.
+The proof is complete in the paper. It uses no computer calculation and no known crossing number. Section 1.2 explains the idea, Section 4 proves the bipartite case in a few pages as a model, and Section 15 works out a 3 × 3 example.
 
 ## The Lean proof
 
-[`lean/Proofs/Full47Minimum.lean`](lean/Proofs/Full47Minimum.lean) states and proves
+A reader needs only three short files. [`Statement.lean`](lean/Harborth/Statement.lean) has the definitions (161 lines, only Mathlib). [`Main.lean`](lean/Harborth/Main.lean) has all theorems, for example
 
 ```lean
-theorem crossing_number (l m n : ℕ) (hl : 0 < l) (hm : 0 < m) (hn : 0 < n) :
-    cr l m n = z l * z m + z l * z n + z m * z n +
-      z l * (m*n / 2) + z m * (l*n / 2) + z n * (l*m / 2)
+theorem crossing_number (l m n : ℕ) :
+    IsLeast (Set.range (@Drawing.crossings l m n)) (H l m n)
+
+theorem odd_crossing_number (l m n : ℕ) :
+    IsLeast {k | ∃ D : Drawing l m n, D.Transverse ∧ D.oddPairs = k} (H l m n)
 ```
 
-and the same value for arbitrary drawings (`ordinary_minimum`). The rectilinear version is in [`Full47Theorems.lean`](lean/Proofs/Full47Theorems.lean). The [Lean README](lean/README.md) names the definitions that a reader should check by hand and explains the build. The formal proof uses the method of the paper, but it is not a translation line by line. The result on odd crossings (Corollary 13.4) and the bipartite formula (Corollary 13.2) are proved in the paper only.
+A `Drawing` has arbitrary continuous simple arcs. The theorems hold for all natural numbers, also for empty parts; $K_{0,m,n}$ is the bipartite graph. [`PaperClasses.lean`](lean/Harborth/PaperClasses.lean) states the results also in the exact classes of drawings of the paper. The [Lean README](lean/README.md) lists the points to check by hand, the relation to the paper and the build. The formal proof uses the method of the paper, but it is not a translation line by line. Corollary 14.4 is not part of it.
 
 ## Files
 
 - `paper/paper_klmn.pdf`, `paper/paper_klmn.tex`: the paper and its source. Build: `tectonic paper/paper_klmn.tex`.
 - `checks/checks.py`: optional finite checks of formulas on small cases (Python 3.12, standard library, some seconds). No proof uses them. Run: `python3 checks/checks.py`.
-- `lean/`: the formal proof, a Lean 4 project with 1827 modules.
+- `lean/`: the formal proof, a Lean 4 project with 90 modules (version 1.0.0 had 1827).
 - `SHA256SUMS`: checksums. Check with `shasum -a 256 -c SHA256SUMS`.
+
+## Changes in version 1.1.0
+
+- Paper: exact credit for methods, more complete literature, a model case at the start, one common argument for even and odd grids where possible, and several shorter proofs. The theorems are the same; Corollary 14.4 is an addition.
+- Lean: the result on odd crossings for all continuous drawings, the bound for all tables, one method for all sizes, one file with all definitions, and less than a quarter of the code.
 
 ## Use of AI systems
 

@@ -1,6 +1,7 @@
-"""Finite checks for the paper (python3.12, standard library, one core).
+"""Finite checks for the paper, version 4 (python3.12, standard library, one core).
 They test numbers and identities of the text. No proof uses them.
 Usage: python3.12 -B checks.py [quick]
+Statements are named by their titles in the paper or by the labels of the TeX source (eq:..., lem:...), not by numbers.
 """
 import random, sys
 from itertools import combinations, product
@@ -54,11 +55,11 @@ def weights(xs):
 z=lambda h:(h//2)*((h-1)//2) if h>0 else 0
 def H(l,m,n): return z(l)*z(m)+z(l)*z(n)+z(m)*z(n)+z(l)*(m*n//2)+z(m)*(l*n//2)+z(n)*(l*m//2)
 
-# ---------- 1. arithmetic of Section 2 and Section 4 ----------
+# ---------- 1. arithmetic: Proposition (Upper bound), Lemmas (The target), (Count), (The cost of the diagonal steps), Corollary (K_{1,1,m,n}) ----------
 def arithmetic(N=24):
     cnt=0
     for l,m,n in product(range(1,N+1),repeat=3):
-        # Proposition 2.x: clusters on the octahedron
+        # Proposition (Upper bound), Step 5: clusters on the octahedron
         cl=lambda h:((h+1)//2,h//2); c2=lambda h:h*(h-1)//2
         L,M,K=cl(l),cl(m),cl(n)
         tot=sum(c2(u)*c2(w) for P,Q in ((L,M),(L,K),(M,K)) for u in P for w in Q)
@@ -72,9 +73,23 @@ def arithmetic(N=24):
             Th=z(l)*(m*n//2)+z(m)*(l*n//2)
             assert H(l,m,n)==z(l)*z(m)+k*(k-1)*z(n)+Th                       # Lemma target
             oA,oB=(n+1)//2,n//2
-            assert (k-1)*((a+ah)*b*oA+(b+bh)*a*oB)-a*b*k*n==Th+(n%2)*ep*b*b   # Lemma count
+            # Lemma (Count), the constant: dim F_A + dim F_B >= Theta + [n odd] eps b^2
+            L=b*z(l)+a*z(m)
+            assert L==a*b*(ah+bh-2) and b*(ah*k-l)==L+ep*b*b and a*(bh*k-m)==L+ep*a*a
+            assert Th==n*L+ep*(a*a+b*b)*oB
+            assert b*oA*(ah*k-l)+a*oB*(bh*k-m)==Th+(n%2)*ep*b*b
+            # Lemma (Level zero): dim F - dim Phi
+            assert b*(ah*k-a-ah)-a*(bh*k-b-bh)==ep*(b*b-a*a)
         cnt+=1
-    # list sums in the order of the steps
+    # Corollary (K_{1,1,m,n}): the identities (H12) and the three computations
+    Z=lambda p,q:z(p)*z(q)
+    for m,n in product(range(1,N+1),repeat=2):
+        assert H(1,m,n)==Z(m+1,n+1)-(m//2)*(n//2) and H(2,m,n)==Z(m+2,n+2)-m*n
+        h=Z(m+2,n+2)-m*n+(m//2)*(n//2); assert h==H(2,m,n)+(m//2)*(n//2)
+        if m%2==0 and n%2==0: assert 4*(Z(m+1,n+3)+Z(m+3,n+1)-m*n)-(m*m+n*n)==8*h
+        if m%2==1 and n%2==1: assert 4*(H(1,m+1,n+1)+H(2,m,n)+1)-(m+1)*(n+1)==8*h
+        if m%2==0 and n%2==1: assert 4*(Z(m+1,n+2)+Z(m+3,n+2)+2*H(2,m,n)-m*(n+1))-(n+1)**2==16*h
+    # Lemma (The cost of the diagonal steps): the sums for one entry o of the list
     for n in range(1,30):
         d=n//2
         for nn in range(n+1):
@@ -86,12 +101,12 @@ def arithmetic(N=24):
             else:
                 o=o2//2
                 m2=abs(o)+2*sum(pos(abs(o)-h) for h in range(1,d))
-                assert m2==o*o                                        # mean of two orders, times 2
+                assert m2==o*o                                        # sum for omega<n' plus g°(n') (with g(n')=g°(n')), times 2
                 s=sum(pos(o-h) for h in range(0,d))+sum(pos(-o-h) for h in range(1,d))
                 assert 2*s==o*(o+1)
     print("arithmetic: %d triples, all sums of the count and of the lists agree"%cnt)
 
-# ---------- 1b. the ranges of the common part (Sections 4, 6, 7, 8), for both parities of the grid ----------
+# ---------- 1b. the ranges of the common part (count, lifts, systems, first space, division), for both parities of the grid ----------
 def ranges(N=9):
     """Every bound is a maximum of exponents, so it is enough to compare the maxima. (x,y,s,t) are maxima."""
     cnt=0
@@ -108,6 +123,7 @@ def ranges(N=9):
             ok((ah-l-1)+(b-l-1)<=k-2 and (a-l-1)+(bh-l-1)<=k-2)                     # diagonals
             ok((b-l-1)+(bh+l-1)==B-2 and (ah-l-1)+(a+l-1)==A-2)                     # evaluation, lift
             ok((ah-l-1)+(a+l)==A-1 and k+bh-1>=B)                                    # division of A(s), special nodes
+            ok((bh-ah)+(k-1)+1==B and A-1-a==ah-1)                                   # Lemma (Primary moments)
         testA=lambda i,q:q[3]<=b-1 and q[0]<=a+i-1 and ((q[2]<=ah-2 and q[1]<=bh+i-1) or (i>=1 and q[2]<=ah-1 and q[1]<=bh+i-2))
         testB=lambda i,q:q[2]<=a-1 and q[1]<=b+i-1 and ((q[3]<=bh-2 and q[0]<=ah+i-1) or (i>=1 and q[3]<=bh-1 and q[0]<=ah+i-2))
         liftA=lambda l,i,q:q[0]<=a+l-1 and q[3]<=b-1 and ((q[2]<=ah-1 and q[1]<=bh+l-2) or (i==l and q[2]<=ah-2 and q[1]<=bh+l-1))
@@ -128,7 +144,7 @@ def ranges(N=9):
                     if min(q)>=0: ok(all(u<=v for u,v in zip(fsum(q),(A-2-i,B-2-i,k-ep-2-i,k+ep-3-i))))
             # like products
             for d in range(0,M):
-                for g,h in product(range(max(i-1,0)+1),range(i+1)):
+                for g,h in product(range(i+1),range(i+1)):          # Lemma (Like products), 0<=g,h<=i
                     for G,T in ((Ag,testA),(Bg,testB)):
                         for E in map(star,G(0,d)):
                             if min(E)<0: continue
@@ -153,9 +169,25 @@ def ranges(N=9):
         # two opposite lifts
         for l,l1 in product(range(1,min(a,b)+1),repeat=2):
             for i in range(0,l+1):
-                for g,h in product(range(max(i-1,0)+1),range(min(i,l-1)+1)):
+                for g,h in product(range(i+1),range(min(i,l-1)+1)):     # Lemma (Two opposite lifts), 0<=g<=i
                     ok(g+a-1-l1<=a+l-1 and h+bh<=bh+l-1)
-                    ok(g+ah-l+(l-i)<=ah+l1-1 and h+b-1-l<=b+l1-1)
+                    ok(g+ah-l+(l-i)<=ah and ah<=ah+l1-1 and h+b-1-l<=b-1)
+        # Proposition (Division) and Lemma (Start for the next rounds)
+        ok((ah-1)+(a-1)==A-2 and (bh-1)+(b-1)==B-2)                                 # Step 1, free target
+        ok((ah-2)+a==A-2 and (bh-2)+b==B-2 and 1+2*(ah-2)<=A-2 and 1+2*(bh-2)<=B-2) # restart, free targets
+        ok((ah-2)+(ah-1)<=A-2 and 1+(ah-2)+(a-1)==A-2 and 1+(bh-2)+(b-1)==B-2)
+        for i in range(0,M):
+            ok((A-2-i)-(a-1)==ah-1-i and (B-2-i)-(b-1)==bh-1-i)                     # Step 3
+            for d in range(0,M):
+                q=(ah-2-i-d,bh-2-i-d,a-1+d,b-1+d)                                   # grades of a reduced system
+                if min(q)>=0: ok(all(u<=v for u,v in zip(fsum(q),(A-3-i,B-3-i,k-3-i,k-3-i))))
+                for d1 in range(d): ok(1+d1+(a-1)+(ah-2-d)<=A-3 and 1+d1+(b-1)+(bh-2-d)<=B-3)
+            # (D1) for an even system and for a system of lift type on an odd grid
+            if ep==0: ok(a-1-i<=ah-1-i and a-1<=ah-1)
+            else: ok(max(min(a-i,a-1),a-1-i)<=ah-1-i and max(b-1-i,min(b-i,b-1))<=bh-1-i and a<=ah-1 and b<=bh-1)
+            if i>=1:                                                                # (D3) is in the boxes and in their exchanged forms
+                ok(a+i-2<=(a+i-2 if ep==0 else a+i-1) and b+i-2<=b+i-1 and (a+i-2)+(a-1)<=2*a-3+i)
+                ok((b+i-2)+(b-1)<=2*b-3+i and a+i-1<=a+i-1 and a-1<=a)
     print("ranges of the common part: %d comparisons for half-sizes up to %d, both parities"%(cnt,N))
 
 # ---------- tables ----------
@@ -311,6 +343,35 @@ def grids(quick):
             n+=1; eq+=cost==g.X; pos+=sum(sl)>0
     print("one grid: %d tables, both inequalities hold; %d equalities in the first one; %d tables with a positive level"%(n,eq,pos))
 
+def free_rule(quick):
+    """Lemma (Free rule on the grid): O(P)=0 for monomials with x,s<=|A|-2 and y,t<=|B|-2, for tables with (B1) on K_{A,B} alone."""
+    rnd=random.Random(5); cnt=out=0
+    for nA,nB in [(2,2),(2,3),(3,3),(3,4)]+([] if quick else [(4,4),(3,5),(5,5)]):
+        A,B,C,E=edges_grid(nA,nB,0); V=A+B; idx={e:i for i,e in enumerate(E)}
+        for trial in range(3):
+            if trial==0:
+                pts=[(rnd.random(),rnd.random()) for _ in V]; R=drawing_table(pts,E)
+            else:
+                R=base_table(E)
+                for _ in range(rnd.choice((3,10,40))): switch(R,E,rnd.randrange(len(E)),rnd.choice(V))
+            assert is_B1(R,E,V)
+            nodes=rnd.sample(range(1,65536),nA+nB); x,y=nodes[:nA],nodes[nA:]; al,be=weights(x),weights(y)
+            def O(i,j,k,l):
+                acc=0
+                for p in range(nA):
+                    for q in range(nB):
+                        w1=mul(mul(al[p],be[q]),mul(pw(x[p],i),pw(y[q],j)))
+                        for p1 in range(nA):
+                            for q1 in range(nB):
+                                if R[idx[(p,nA+q)]][idx[(p1,nA+q1)]]:
+                                    acc^=mul(w1,mul(mul(al[p1],be[q1]),mul(pw(x[p1],k),pw(y[q1],l))))
+                return acc
+            for i,k in product(range(nA-1),repeat=2):
+                for j,l in product(range(nB-1),repeat=2):
+                    assert O(i,j,k,l)==0,(nA,nB,i,j,k,l); cnt+=1
+            out+=O(nA-1,nB-1,nA-1,nB-1)!=0
+    print("free rule on the grid: %d monomials on random tables, all values zero; %d nonzero values outside the range"%(cnt,out))
+
 # ---------- 3. the worked example ----------
 EX=[(6,5),(7,3),(0,0),(5,0),(5,1),(2,6),(4,4)]    # a_1,a_2,a_3,b_1,b_2,b_3,0
 def example(show=True):
@@ -349,7 +410,7 @@ def example(show=True):
         for r in res: print("         N,X,sigma_*,sigma_l,second,P=1 in L_A,Q=1 in L_B,dim W,rank:",r)
     return cg,mx,res
 
-# ---------- 4. the expansions of Sections 11 and 12 with a formal functional M ----------
+# ---------- 4. the expansions of the two sections on injectivity with a formal functional M ----------
 class Formal:
     """Polynomials over F_2 are sets of exponents (x,y,s,t). M is a generic functional: the m_s part of a monomial is a
     symbol if t>=|B|-1 and zero otherwise, the m_t part is a symbol if s>=|A|-1. An identity holds if it is in the span of
@@ -411,18 +472,17 @@ class Formal:
                 for p in range(smin,sm+1):
                     for t in range(tmin,tm+1): s.add(s.M(XI,ETA,R,{(x,y,p,t)}))
     def tests(s):
-        a,b=s.a,s.b
+        a,b=s.a,s.b; ah,bh=a+s.ep,b+s.ep
         for i in range(s.n):
-            if s.ep==0:
-                R=s.R[i]
-                if i==0: s.rel(R,a-1,b-1,a-1,b-1)
-                else:
+            if s.kind=='even':
+                R=s.R[i]                                # even system: (E1), (E2), (E3) for i>=1, no test for i=0
+                if i:
                     s.rel(R,a+i-2,b+i-2,a-1,b-1); s.rel(R,a+i-2,b+i-1,a-2,b-1,ymin=b+i-1); s.rel(R,a+i-1,b+i-2,a-1,b-2,xmin=a+i-1)
             elif s.kind=='central': s.rel(s.RA[i],a+i-1,b+i-1,a-1,b-1)
-            else:
-                s.rel(s.RA[i],a+i-1,b+i,a-1,b-1); s.rel(s.RB[i],a+i,b+i-1,a-1,b-1)
+            else:                                       # system of lift type, both parities: eq:testA1 ... eq:mixB
+                s.rel(s.RA[i],a+i-1,bh+i-1,ah-2,b-1); s.rel(s.RB[i],ah+i-1,b+i-1,a-1,bh-2)
                 if i:
-                    s.rel(s.RA[i],a+i-1,b+i-1,a,b-1,smin=a); s.rel(s.RB[i],a+i-1,b+i-1,a-1,b,tmin=b)
+                    s.rel(s.RA[i],a+i-1,bh+i-2,ah-1,b-1,smin=ah-1); s.rel(s.RB[i],ah+i-2,b+i-1,a-1,bh-1,tmin=bh-1)
                     for g in range(i):
                         for h in range(i+1):
                             s.add(s.M(XI,ETA,{(g,h,0,0)},s.RA[i],s.RB[0])); s.add(s.M(XI,ETA,{(h,g,0,0)},s.RB[i],s.RA[0]))
@@ -437,7 +497,7 @@ class Formal:
 def binom(n,k):
     from math import comb
     return comb(n,k) if 0<=k<=n else 0
-XI={(1,0,0,0),(0,0,1,0)}; ETA={(0,1,0,0),(0,0,0,1)}; YY={(0,1,0,0)}; TT={(0,0,0,1)}
+XI={(1,0,0,0),(0,0,1,0)}; ETA={(0,1,0,0),(0,0,0,1)}; YY={(0,1,0,0)}; TT={(0,0,0,1)}; THETA={(1,1,0,0),(0,0,1,1)}
 def divide(P,i,k):
     """divide P by (variable i)+(variable k)"""
     P=set(P); Q=set()
@@ -467,23 +527,23 @@ def formal_odd(F,cnt):
         for n1 in range(J+1):
             corner=col(YY,rho[n1],rho[nu])
             if nu==0: corner^=col(YY,{(a-1,0,0,0)},rho[n1],flat(pi))
-            chk(F.M(XI,R[n1],nab[nu])^F.M(XI,R[n1+1],be[nu]^st(be[nu]))^corner,'(12.17)',corner)
+            chk(F.M(XI,R[n1],nab[nu])^F.M(XI,R[n1+1],be[nu]^st(be[nu]))^corner,'eq:odds4',corner)
             q={(x,y,p,t-1) for (x,y,p,t) in st(bR[nu+1])}
             lhs=F.mul(R[n1+1],st(be[nu])); rhs=F.mul(R[n1+1],st(bR[nu]))^F.mul(R[n1],st(bR[nu+1]))^F.mul(F.mul(ETA,R[n1])^F.mul(YY,e[n1]),q)
             assert lhs==rhs
-            chk(F.M(XI,ETA,R[n1],q),'(12.23) first')
+            chk(F.M(XI,ETA,R[n1],q),'eq:odds8 first')
     for j in range(1,J+1):
         P=[(nu,2*j-1-nu) for nu in range(2*j)]
         sq=F.M(XI,YY,RA[j],RA[j])^F.M(XI,TT,RB[j],RB[j])
         v=0
         for nu,n1 in P: v^=F.M(XI,R[n1+1],be[nu])
-        chk(v^F.M(XI,R[0],bR[2*j])^sq,'(12.21)',sq)
+        chk(v^F.M(XI,R[0],bR[2*j])^sq,'eq:odds6',sq)
         v=0
         for nu,n1 in P: v^=F.M(XI,YY,e[n1],{(x,y,p,t-1) for (x,y,p,t) in st(bR[nu+1])})
-        chk(v^col(YY,{(a-1,0,0,0)},rho[2*j-1],flat(pi)),'(12.23) second')
+        chk(v^col(YY,{(a-1,0,0,0)},rho[2*j-1],flat(pi)),'eq:odds8 second')
         v=F.M(XI,R[0],bR[2*j])^F.M(XI,R[2*j],st(bR[0]))^F.M(XI,R[0],st(bR[2*j]))
         for nu,n1 in P: v^=F.M(XI,R[n1],nab[nu])
-        chk(v^sq,'(12.14)=(12.25)',sq)
+        chk(v^sq,'eq:odds3=eq:odds9',sq)
     # the weighted square: with M(xi J L bR)+M(xi J L* bR*) in place of zero
     get=lambda Rl,i:Rl[i] if i<len(Rl) else set()
     Jp=F.R[0]^st(F.R[0]); bold=lambda p,q:F.mul(YY,p)^F.mul(TT,q)
@@ -509,22 +569,24 @@ def formal_odd(F,cnt):
                     d1=d if E1[2]<=a-1-d else d-1
                     use(N+d1,F.mul(L,{(0,0,d1,d1)},{E1}))
                 for E1 in st(F.mul({(0,0,d,d)},bold(get(F.eA,N+d),get(F.eB,N+d)))): use(d+1,F.mul(Ls,{(0,0,d+1,d+1)},{E1}))
-            chk(v,'Lemma 12.11',sq)
+            chk(v,'lem:oddsquare',sq)
 def formal_even(F,cnt):
     a,b=F.a,F.b; J=max(a,b); st=F.star
     R=[F.shift(F.R,j,1) for j in range(2*J+2)]; e=[F.shift(F.e,j,0) for j in range(2*J+2)]
     def chk(v,name,nz=None):
         assert F.zero(v),(name,a,b); cnt[name]=cnt.get(name,0)+1
         if nz is not None and not F.zero(nz): cnt[name+' (not trivial)']=cnt.get(name+' (not trivial)',0)+1
-    for j in range(J+1):                                                # Lemma 11.3, 2
+    for j in range(2*J):                                                # Taylor tails: R<j> = e<j> + (theta/y) R<j+1>, R<0> = R_0
+        assert F.mul(YY,R[j])==F.mul(YY,e[j])^F.mul(THETA,R[j+1]); cnt['eq:recursion']=cnt.get('eq:recursion',0)+1
+    for j in range(1,J+1):                                              # Lemma (Splits and index steps), 2, for j>=1
         for g,g1,h in product(range(a-1),range(a-1),range(2*b)):
             E={(g,min(h,b-1),g1,h-min(h,b-1))}
-            chk(F.M(XI,R[j],E)^F.M(XI,R[j+1],XI,E),'Lemma 11.3, 2')
-    for j,j1 in product(range(1,J+1),repeat=2): chk(F.M(XI,ETA,R[j],st(R[j1])),'Lemma 11.3, 3')
+            chk(F.M(XI,R[j],E)^F.M(XI,R[j+1],XI,E),'lem:evshift, 2')
+    for j,j1 in product(range(1,J+1),repeat=2): chk(F.M(XI,ETA,R[j],st(R[j1])),'lem:evshift, 3')
     for j in range(1,J+1):
         v=F.M(XI,TT,R[0],R[2*j])^F.M(XI,TT,R[2*j],st(R[0]))^F.M(XI,YY,R[0],st(R[2*j]))
         for nu in range(2*j): v^=F.M(XI,TT,R[2*j-nu],e[nu])^F.M(XI,TT,R[2*j-nu],st(e[nu]))
-        sq=F.M(XI,TT,R[j],R[j]); chk(v^sq,'(11.14)=(11.15)',sq)
+        sq=F.M(XI,TT,R[j],R[j]); chk(v^sq,'eq:evs3=eq:evs4',sq)
     get=lambda Rl,i:Rl[i] if i<len(Rl) else set()
     Jp=F.R[0]^st(F.R[0])^F.I
     for i in range(1,min(a,b)+1):
@@ -542,15 +604,32 @@ def formal_even(F,cnt):
             for d in range(F.n):
                 for E1 in st(F.mul({(0,0,d,d)},F.e[d])): use(N+d,F.mul(TT,L,{(0,0,d,d)},{E1}))
                 for E1 in st(F.mul({(0,0,d,d)},get(F.e,N+d))): use(d+1,F.mul(YY,Ls,{(0,0,d+1,d+1)},{E1}))
-            use(N,F.mul(TT,L,F.I)); chk(v,'Lemma 11.8',sq)
+            use(N,F.mul(TT,L,F.I)); chk(v,'lem:evsquare',sq)
+def formal_even_lift(F,cnt):
+    """A system of lift type on an even grid: Lemma (Systems of lift type on an even grid) and
+    Lemma (From the index zero to the first Taylor tail), parts 1 and 2."""
+    a,b=F.a,F.b
+    def chk(v,name):
+        assert F.zero(v),(name,a,b); cnt[name]=cnt.get(name,0)+1
+    for i in range(1,F.n):
+        for R in (F.RA[i],F.RB[i]):
+            for x,y,p,t in product(range(a+i),range(b+i),range(a),range(b)):
+                E1=x<=a+i-2 and y<=b+i-2; E2=x<=a+i-2 and y==b+i-1 and p<=a-2; E3=x==a+i-1 and y<=b+i-2 and t<=b-2
+                if E1 or E2 or E3: chk(F.M(XI,ETA,R,{(x,y,p,t)}),'lem:evraw')
+    R1A,R1B=F.shift(F.RA,1,1),F.shift(F.RB,1,1)
+    for g,g1,h in product(range(a-1),range(a-1),range(2*b)):
+        EA={(g,min(h,b-1),g1,h-min(h,b-1))}; EB={(g,min(h,b),g1,h-min(h,b))}
+        chk(F.M(XI,F.RA[0],EA)^F.M(XI,R1A,XI,EA),'lem:evshift0, 1')
+        chk(F.M(XI,F.RB[0],EB)^F.M(XI,R1B,XI,EA),'lem:evshift0, 2')
 def formal(quick):
-    rnd=random.Random(7); co,cc,ce={},{},{}
+    rnd=random.Random(7); co,cc,ce,cl={},{},{},{}
     for a,b in [(1,1),(1,2),(2,1),(2,2)]+([] if quick else [(2,3),(3,2),(3,3),(4,3),(3,4)]):
         for _ in range(2 if quick else 8):
             formal_odd(Formal(a,b,1,rnd,'lift'),co); formal_odd(Formal(a,b,1,rnd,'central'),cc); formal_even(Formal(a,b,0,rnd,'even'),ce)
-    for n,c in (('odd grid, lift type',co),('odd grid, central',cc),('even grid',ce)): print("formal,",n+":",c)
+            formal_even_lift(Formal(a,b,0,rnd,'lift'),cl)
+    for n,c in (('odd grid, lift type',co),('odd grid, central',cc),('even grid, even system',ce),('even grid, lift type',cl)): print("formal,",n+":",c)
 
-# ---------- 5. straight-line drawings (Corollary 13.1) and drawings that are not good (Lemma 2.5, Corollary 13.4) ----------
+# ---------- 5. straight-line drawings (Proposition (Upper bound), Corollary (K_{1,1,m,n})) and drawings that are not good (Lemma (From drawings to tables)) ----------
 def tri_edges(l,m,n):
     A,B,C=range(l),range(l,l+m),range(l+m,l+m+n)
     return [(p,q) for P,Q in ((A,B),(A,C),(B,C)) for p in P for q in Q],list(range(l+m+n))
@@ -574,6 +653,21 @@ def straight(N=6,scale=10**6):
                 assert orient(pts[o],p,q) or (p[0]-pts[o][0])*(q[0]-pts[o][0])+(p[1]-pts[o][1])*(q[1]-pts[o][1])<0
         assert w==H(l,m,n),(l,m,n,w); cnt+=1
     print("straight-line drawings: %d triples with exactly H crossings"%cnt)
+def four_parts(N=6,scale=10**6):
+    """Corollary (K_{1,1,m,n}), upper bound: the drawing of K_{2,m,n} with the segment between the two points of the first part."""
+    f=[(1,0),(0,1),(-1,-1)]; rnd=random.Random(4); cnt=0
+    for m,n in product(range(1,N+1),repeat=2):
+        pts=[]
+        for part,size in enumerate((2,m,n)):
+            for mult,num in ((4,(size+1)//2),(-1,size//2)):
+                for d in rnd.sample(range(-2000,2001),num): pts.append(tuple(c*(mult*scale+d) for c in f[part]))
+        E,V=tri_edges(2,m,n); w=0
+        for e,g in combinations(E,2):
+            if not set(e)&set(g): w+=seg_cross(pts[e[0]],pts[e[1]],pts[g[0]],pts[g[1]])
+        assert w==H(2,m,n)
+        extra=sum(seg_cross(pts[0],pts[1],pts[e[0]],pts[e[1]]) for e in E if not set(e)&{0,1})
+        assert extra==(m//2)*(n//2) and w+extra==z(m+2)*z(n+2)-m*n+(m//2)*(n//2); cnt+=1
+    print("four parts: %d drawings of K_{1,1,m,n} with the stated number of crossings"%cnt)
 def bent(quick):
     from math import atan2,pi
     rnd=random.Random(11); num=inc=mult=0
@@ -610,4 +704,5 @@ def bent(quick):
 
 if __name__=="__main__":
     quick=len(sys.argv)>1
-    arithmetic(12 if quick else 24); ranges(4 if quick else 9); example(); grids(quick); formal(quick); straight(4 if quick else 6); bent(quick)
+    arithmetic(12 if quick else 24); ranges(4 if quick else 9); example(); free_rule(quick); grids(quick); formal(quick); straight(4 if quick else 6)
+    four_parts(4 if quick else 6); bent(quick)
